@@ -1,0 +1,17 @@
+{
+	"collection": "Schools",
+	"fields": [
+		{
+			"field": "board_affiliation",
+			"type": "uuid",
+			"meta": { "interface": "select-dropdown", "options": { "choices": null, "template": "{{name}}", "related_collection": "Board_Affiliations" } },
+			"schema": { "foreign_key_table": "Board_Affiliations", "foreign_key_column": "id" }
+		},
+		{
+			"field": "school_type",
+			"type": "uuid",
+			"meta": { "interface": "select-dropdown", "options": { "choices": null, "template": "{{name}}", "related_collection": "School_Types" } },
+			"schema": { "foreign_key_table": "School_Types", "foreign_key_column": "id" }
+		}
+	]
+}

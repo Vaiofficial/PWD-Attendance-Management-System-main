@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 1: School Profile - UDISE+</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>UDISE+</h1>
+                    <p>School Profile & Details</p>
+                </div>
+                <div class="header-info">
+                    <p>Academic Year 2025-26</p>
+                    <p>Section 1: School Profile</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Section 1: School Profile and Other Details</h2>
+                <p>Complete all mandatory fields. Questions 1.1 to 1.30 are non-editable by school users.</p>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Note:</strong> Questions 1.1 to 1.30 must be updated from Block/District/State MIS/ADMIN level on request in prescribed format.
+            </div>
+
+            <form id="schoolProfileForm">
+                 UDISE Code 
+                <div class="form-group">
+                    <label class="form-label">
+                        UDISE Code <span class="required">*</span>
+                    </label>
+                    <input type="text" class="form-input" name="udiseCode" required readonly>
+                    <p class="form-help">This field is non-editable</p>
+                </div>
+
+                 Section 1A: School Profile 
+                <div class="form-section">
+                    <h3 class="section-title">Section 1A: School Profile Details</h3>
+
+                     1.1 School Name 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.1 School Name (In capital letters) <span class="required">*</span>
+                        </label>
+                        <input type="text" class="form-input" name="schoolName" required readonly style="text-transform: uppercase;">
+                        <p class="form-help">Non-editable - Update from admin level</p>
+                    </div>
+
+                     1.2 District Name 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.2 Name of the District <span class="required">*</span>
+                        </label>
+                        <input type="text" class="form-input" name="districtName" required readonly>
+                        <p class="form-help">Non-editable - Update from admin level</p>
+                    </div>
+
+                     1.3 UDISE+ Block 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.3 Name of the UDISE+ Block <span class="required">*</span>
+                        </label>
+                        <input type="text" class="form-input" name="blockName" required readonly>
+                        <p class="form-help">Non-editable - Update from admin level</p>
+                    </div>
+
+                     1.4 School Location Type 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.4 School Location Type <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="rural" name="locationType" value="1" disabled>
+                                <label for="rural">1 - RURAL</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="urban" name="locationType" value="2" disabled>
+                                <label for="urban">2 - URBAN</label>
+                            </div>
+                        </div>
+                        <p class="form-help">Non-editable - Update from admin level</p>
+                    </div>
+
+                     Rural Location Details 
+                    <div id="ruralDetails" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    (a) Revenue Block / CD Block (As Per LGD) <span class="required">*</span>
+                                </label>
+                                <input type="text" class="form-input" name="revenueBlock" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    (b) Village Name (As Per LGD) <span class="required">*</span>
+                                </label>
+                                <input type="text" class="form-input" name="villageName" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Name of Gram Panchayat (As Per LGD) <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-input" name="gramPanchayat" readonly>
+                        </div>
+                    </div>
+
+                     Urban Location Details 
+                    <div id="urbanDetails" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    (d) Urban Local Bodies (As per LGD) <span class="required">*</span>
+                                </label>
+                                <input type="text" class="form-input" name="urbanLocalBody" readonly>
+                                <p class="form-help">Municipalities/Nagar Panchayat etc.</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    (e) Ward Name (As Per LGD) <span class="required">*</span>
+                                </label>
+                                <input type="text" class="form-input" name="wardName" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.5 School Address 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.5 School Address <span class="required">*</span>
+                        </label>
+                        <textarea class="form-textarea" name="schoolAddress" required readonly></textarea>
+                        <p class="form-help">Non-editable - Update from admin level</p>
+                    </div>
+
+                     1.6 Pin Code 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.6 Pin Code <span class="required">*</span>
+                        </label>
+                        <input type="text" class="form-input" name="pinCode" pattern="[0-9]{6}" maxlength="6" required readonly>
+                        <p class="form-help">Non-editable - Update from admin level</p>
+                    </div>
+
+                     1.7 CRC Name 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.7 Name of the Cluster Resource Centre (CRC) <span class="required">*</span>
+                        </label>
+                        <input type="text" class="form-input" name="crcName" required readonly>
+                        <p class="form-help">Non-editable - Update from admin level</p>
+                    </div>
+
+                     1.8 Constituency Details 
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                1.8 (a) Name of the Assembly Constituency <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-input" name="assemblyConstituency" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Name of the Parliamentary Constituency <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-input" name="parliamentaryConstituency" required readonly>
+                        </div>
+                    </div>
+
+                     1.9 Geographical Location 
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                1.9 (a) Latitude (In Degree and Decimal) <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-input" name="latitude" placeholder="e.g., 78.962883" required readonly>
+                            <p class="form-help">Format: Degree and Decimal (e.g., 78.962883)</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Longitude (In Degree and Decimal) <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-input" name="longitude" placeholder="e.g., 78.962883" required readonly>
+                            <p class="form-help">Format: Degree and Decimal (e.g., 78.962883)</p>
+                        </div>
+                    </div>
+
+                     1.10 School Contact Details 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">1.10 School Contact Details</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) STD Code <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-input" name="stdCode" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Landline Number <span class="required">*</span>
+                            </label>
+                            <input type="tel" class="form-input" name="landline" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Mobile Number <span class="required">*</span>
+                            </label>
+                            <input type="tel" class="form-input" name="mobile" pattern="[0-9]{10}" maxlength="10" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) Email <span class="required">*</span>
+                            </label>
+                            <input type="email" class="form-input" name="email" readonly>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            (e) Website of the School
+                        </label>
+                        <input type="url" class="form-input" name="website" placeholder="https://" readonly>
+                        <p class="form-help">Optional</p>
+                    </div>
+
+                     1.11 Head of School Details 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">1.11 Head of the School (HoS) / In-Charge Details</h4>
+                    <div class="form-group">
+                        <label class="form-label">
+                            (a) HoS / In-Charge Type <span class="required">*</span>
+                        </label>
+                        <select class="form-select" name="hosType" required disabled>
+                            <option value="">Select Type</option>
+                            <option value="1">1 - Head Master/Principal</option>
+                            <option value="2">2 - Asst. Head Master/Vice Principal</option>
+                            <option value="3">3 - Acting Head Teacher</option>
+                            <option value="4">4 - In-Charge from Other School</option>
+                            <option value="5">5 - In-Charge from Block/District</option>
+                            <option value="6">6 - Others</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) HoS / In-Charge Name <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-input" name="hosName" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Mobile Number <span class="required">*</span>
+                            </label>
+                            <input type="tel" class="form-input" name="hosMobile" pattern="[0-9]{10}" maxlength="10" required readonly>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            (d) HoS Email <span class="required">*</span>
+                        </label>
+                        <input type="email" class="form-input" name="hosEmail" required readonly>
+                    </div>
+
+                     1.12 Management Details 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">1.12 Management Group of the School</h4>
+                    <div class="form-group">
+                        <label class="form-label">
+                            (a) Management Group <span class="required">*</span>
+                        </label>
+                        <select class="form-select" name="managementGroup" required disabled>
+                            <option value="">Select Management Group</option>
+                            <option value="A">A - State Government</option>
+                            <option value="B">B - Govt. Aided</option>
+                            <option value="C">C - Private Unaided</option>
+                            <option value="D">D - Central Government</option>
+                            <option value="E">E - Others</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            (b) Management Code <span class="required">*</span>
+                        </label>
+                        <select class="form-select" name="managementCode" required disabled>
+                            <option value="">Select Management Code</option>
+                            <optgroup label="Group A - State Government">
+                                <option value="1">1 - Department of Education</option>
+                                <option value="2">2 - Tribal Welfare Department</option>
+                                <option value="3">3 - Local Body</option>
+                                <option value="6">6 - Other State Govt. Managed</option>
+                                <option value="89">89 - Minority Affairs Department</option>
+                                <option value="90">90 - Social Welfare Department</option>
+                                <option value="91">91 - Ministry of Labour</option>
+                            </optgroup>
+                            <optgroup label="Group B - Govt. Aided">
+                                <option value="4">4 - Government Aided</option>
+                                <option value="7">7 - Partially Govt. Aided</option>
+                            </optgroup>
+                            <optgroup label="Group C - Private Unaided">
+                                <option value="5">5 - Private Unaided (Recognized)</option>
+                            </optgroup>
+                            <optgroup label="Group D - Central Government">
+                                <option value="92">92 - Kendriya Vidyalaya Sangathan</option>
+                                <option value="93">93 - Navodaya Vidyalaya Samiti</option>
+                                <option value="94">94 - Sainik School</option>
+                                <option value="95">95 - Railway School</option>
+                                <option value="96">96 - Central Tibetan School</option>
+                                <option value="101">101 - Other Central Govt./PSU Schools</option>
+                            </optgroup>
+                            <optgroup label="Group E - Others">
+                                <option value="97">97 - Madrasa Private Unaided (Recognized)</option>
+                                <option value="99">99 - Madrasa Aided (Recognized)</option>
+                                <option value="102">102 - Veda Schools/Gurukuls/Pathashalas</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                     1.13 Classification 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.13 Classification of School <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="formal" name="classification" value="1" disabled>
+                                <label for="formal">1 - Formal School</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="special" name="classification" value="2" disabled>
+                                <label for="special">2 - Special School for CWSN</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.14 Sub-Management 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.14 Sub-Management (if any)
+                        </label>
+                        <select class="form-select" name="subManagement" disabled>
+                            <option value="">Select Sub-Management</option>
+                            <option value="KGBV">KGBV</option>
+                            <option value="NSCB">Netaji Subhash Chandra Bose Abasiya Vidyalaya</option>
+                            <option value="EMRS">Eklavya Model Residential School</option>
+                            <option value="APS">Army Public School</option>
+                            <option value="AFS">Air Force School</option>
+                            <option value="NES">Navy Education Society</option>
+                            <option value="MSRVVP">MSRVVP</option>
+                        </select>
+                        <p class="form-help">Optional - Based on management type</p>
+                    </div>
+
+                     1.15 PM-SHRI School 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.15 Is this a PM-SHRI School? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="pmshriYes" name="pmshri" value="1" disabled>
+                                <label for="pmshriYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="pmshriNo" name="pmshri" value="2" disabled>
+                                <label for="pmshriNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.16 School Category 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.16 School Category <span class="required">*</span>
+                        </label>
+                        <select class="form-select" name="schoolCategory" required disabled>
+                            <option value="">Select School Category</option>
+                            <option value="1">1 - Primary only (Grades 1-5)</option>
+                            <option value="2">2 - Upper Primary (Grades 1-8)</option>
+                            <option value="3">3 - Higher Secondary (Grades 1-12)</option>
+                            <option value="4">4 - Upper Primary only (Grades 6-8)</option>
+                            <option value="5">5 - Higher Secondary (Grades 6-12)</option>
+                            <option value="6">6 - Secondary (Grades 1-10)</option>
+                            <option value="7">7 - Secondary (Grades 6-10)</option>
+                            <option value="8">8 - Secondary only (Grades 9-10)</option>
+                            <option value="10">10 - Higher Secondary (Grades 9-12)</option>
+                            <option value="11">11 - Hr. Sec./Jr. College (Grades 11-12)</option>
+                            <option value="12">12 - Pre-Primary Only</option>
+                        </select>
+                    </div>
+
+                     1.17 Classes and Streams 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">1.17 Classes and Streams Availability</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Lowest Class in School <span class="required">*</span>
+                            </label>
+                            <select class="form-select" name="lowestClass" required disabled>
+                                <option value="">Select</option>
+                                <option value="PP3">PP3 (Nursery)</option>
+                                <option value="PP2">PP2 (LKG)</option>
+                                <option value="PP1">PP1 (UKG)</option>
+                                <option value="1">Class 1</option>
+                                <option value="2">Class 2</option>
+                                <option value="3">Class 3</option>
+                                <option value="4">Class 4</option>
+                                <option value="5">Class 5</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+                                <option value="11">Class 11</option>
+                                <option value="12">Class 12</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Highest Class in School <span class="required">*</span>
+                            </label>
+                            <select class="form-select" name="highestClass" required disabled>
+                                <option value="">Select</option>
+                                <option value="PP1">PP1 (UKG)</option>
+                                <option value="1">Class 1</option>
+                                <option value="2">Class 2</option>
+                                <option value="3">Class 3</option>
+                                <option value="4">Class 4</option>
+                                <option value="5">Class 5</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+                                <option value="11">Class 11</option>
+                                <option value="12">Class 12</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            (b) Pre-Primary/Balvatika Section Attached? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="prePrimaryYes" name="prePrimary" value="1" disabled>
+                                <label for="prePrimaryYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="prePrimaryNo" name="prePrimary" value="2" disabled>
+                                <label for="prePrimaryNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.18 Type of School 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.18 Type of the School <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="boys" name="schoolType" value="1" disabled>
+                                <label for="boys">1 - Boys</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="girls" name="schoolType" value="2" disabled>
+                                <label for="girls">2 - Girls</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="coed" name="schoolType" value="3" disabled>
+                                <label for="coed">3 - Co-Educational</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     Continue with remaining fields... 
+                    <div class="alert alert-info">
+                        <strong>Note:</strong> Questions 1.19 to 1.30 continue with affiliation details, respondent information, academic session, recognition status, medium of instruction, curriculum, minority status, vocational courses, and other school profile details. These are also non-editable by school users.
+                    </div>
+
+                </div>
+
+                 Section 1A Editable Fields (1.31 onwards) 
+                <div class="form-section">
+                    <h3 class="section-title">Section 1A: Editable School Information (Questions 1.31-1.57)</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--gray-600);">The following fields can be edited by school users.</p>
+
+                     1.31 Pre-vocational Exposure 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.31 Does the school offer pre-vocational exposure at Upper-Primary stage? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="prevocYes" name="prevocational" value="1" required>
+                                <label for="prevocYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="prevocNo" name="prevocational" value="2" required>
+                                <label for="prevocNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.32 Skill Training Center 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.32 Does the school run any skill training center after school hours? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="skillYes" name="skillTraining" value="1" required>
+                                <label for="skillYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="skillNo" name="skillTraining" value="2" required>
+                                <label for="skillNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.33 Residential School 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.33 Is this a Residential School? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="resComplete" name="residential" value="1" required>
+                                <label for="resComplete">1 - Completely Residential</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="resPartial" name="residential" value="2" required>
+                                <label for="resPartial">2 - Partially Residential</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="resNon" name="residential" value="3" required>
+                                <label for="resNon">3 - Non-Residential</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.34 Shift School 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.34 Is this a Shift School? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="shiftYes" name="shiftSchool" value="1" required>
+                                <label for="shiftYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="shiftNo" name="shiftSchool" value="2" required>
+                                <label for="shiftNo">2 - No</label>
+                            </div>
+                        </div>
+                        <p class="form-help">Shift School: School runs in more than one shift (e.g., Morning and Afternoon)</p>
+                    </div>
+
+                     1.35 Mother Tongue Teaching 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.35 Are majority of pupils taught through their mother tongue at Primary level? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="mtYes" name="motherTongue" value="1" required>
+                                <label for="mtYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="mtNo" name="motherTongue" value="2" required>
+                                <label for="mtNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.36 Distance from Nearest Schools 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">1.36 Distance from Nearest Govt./Govt. Aided School (in km)</h4>
+                    <p class="form-help" style="margin-bottom: 1rem;">Walking distance after discounting natural and man-made barriers</p>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) From Primary School/Section <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="distPrimary" step="0.1" min="0" placeholder="e.g., 2.6" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) From Upper Primary School/Section <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="distUpperPrimary" step="0.1" min="0" placeholder="e.g., 2.6" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) From Secondary School/Section <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="distSecondary" step="0.1" min="0" placeholder="e.g., 2.6" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) From Higher Secondary School/Jr. College <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="distHigherSecondary" step="0.1" min="0" placeholder="e.g., 2.6" required>
+                        </div>
+                    </div>
+
+                     1.37 All-Weather Roads 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.37 Whether School is Approachable by All-Weather Roads? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="roadYes" name="allWeatherRoad" value="1" required>
+                                <label for="roadYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="roadNo" name="allWeatherRoad" value="2" required>
+                                <label for="roadNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.38 Instructional Days 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.38 Number of instructional days (in previous academic year) <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="instructionalDays" min="0" max="365" required>
+                    </div>
+
+                     1.39 CCE Implementation 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.39 Is Continuous and Comprehensive Evaluation (CCE) being implemented? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="cceYes" name="cce" value="1" required>
+                                <label for="cceYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="cceNo" name="cce" value="2" required>
+                                <label for="cceNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                 Section 1B: School Safety 
+                <div class="form-section">
+                    <h3 class="section-title">Section 1B: School Safety and Other Parameters</h3>
+
+                     1.58.1 School Disaster Management Plan 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.58.1 Whether School Disaster Management Plan (SDMP) has been developed? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="sdmpYes" name="sdmp" value="1" required>
+                                <label for="sdmpYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="sdmpNo" name="sdmp" value="2" required>
+                                <label for="sdmpNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.58.2 Structural Safety Audit 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.58.2 Whether Structural Safety Audit has been conducted? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="structuralYes" name="structuralAudit" value="1" required>
+                                <label for="structuralYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="structuralNo" name="structuralAudit" value="2" required>
+                                <label for="structuralNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.58.3 Non-Structural Safety Audit 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.58.3 Whether Non-Structural Safety Audit has been conducted? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="nonStructuralYes" name="nonStructuralAudit" value="1" required>
+                                <label for="nonStructuralYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="nonStructuralNo" name="nonStructuralAudit" value="2" required>
+                                <label for="nonStructuralNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.58.4 CCTV Cameras 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.58.4 Whether CCTV Cameras are available in school? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="cctvYes" name="cctv" value="1" required>
+                                <label for="cctvYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="cctvNo" name="cctv" value="2" required>
+                                <label for="cctvNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.58.5 Fire Extinguishers 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.58.5 Whether Fire Extinguishers are installed? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="fireYes" name="fireExtinguisher" value="1" required>
+                                <label for="fireYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="fireNo" name="fireExtinguisher" value="2" required>
+                                <label for="fireNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     1.58.6 Nodal Teacher for Safety 
+                    <div class="form-group">
+                        <label class="form-label">
+                            1.58.6 Does the school have a nodal teacher for school safety? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="nodalYes" name="nodalTeacher" value="1" required>
+                                <label for="nodalYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="nodalNo" name="nodalTeacher" value="2" required>
+                                <label for="nodalNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     Additional Safety Parameters 
+                    <div class="alert alert-info">
+                        <strong>Note:</strong> Questions 1.58.7 to 1.58.20 continue with training details, self-defense programs, safety guidelines, counselors, attendance systems, clubs, and certifications.
+                    </div>
+
+                </div>
+
+                 Section 1C: Receipts and Expenditure 
+                <div class="form-section">
+                    <h3 class="section-title">Section 1C: Receipts and Expenditure</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--gray-600);">For Government and Government Aided Schools Only - Previous Financial Year</p>
+
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">1.59 Grants under Samagra Shiksha</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                1.59.1 Composite School Grant - Receipt (In Rs.)
+                            </label>
+                            <input type="number" class="form-input" name="compositeReceipt" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Expenditure (In Rs.)
+                            </label>
+                            <input type="number" class="form-input" name="compositeExpenditure" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                1.59.2 Library Grant - Receipt (In Rs.)
+                            </label>
+                            <input type="number" class="form-input" name="libraryReceipt" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Expenditure (In Rs.)
+                            </label>
+                            <input type="number" class="form-input" name="libraryExpenditure" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                1.59.3 Grant for Major Repair - Receipt (In Rs.)
+                            </label>
+                            <input type="number" class="form-input" name="repairReceipt" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Expenditure (In Rs.)
+                            </label>
+                            <input type="number" class="form-input" name="repairExpenditure" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                1.59.4 Grant for Sports and Physical Education - Receipt (In Rs.)
+                            </label>
+                            <input type="number" class="form-input" name="sportsReceipt" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Expenditure (In Rs.)
+                            </label>
+                            <input type="number" class="form-input" name="sportsExpenditure" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                </div>
+
+                 Section 1D: Vocational Education 
+                <div class="form-section">
+                    <h3 class="section-title">Section 1D: Vocational Education Details</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--gray-600);">Only for schools providing vocational courses under NSQF</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                1.63 (a) Number of Guest Lecturers conducted
+                            </label>
+                            <input type="number" class="form-input" name="guestLecturers" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Number of industry visits organized
+                            </label>
+                            <input type="number" class="form-input" name="industryVisits" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            (c) Number of Industries-Linkages with school
+                        </label>
+                        <input type="number" class="form-input" name="industryLinkages" min="0">
+                    </div>
+
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">Placement and Employment Details (Previous Academic Year)</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Students enrolled in Class 10 with vocational courses
+                            </label>
+                            <input type="number" class="form-input" name="class10Enrolled" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Students passed/certified in Class 10
+                            </label>
+                            <input type="number" class="form-input" name="class10Passed" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Students self-employed after Class 10
+                            </label>
+                            <input type="number" class="form-input" name="class10SelfEmployed" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Students got placement/apprenticeship
+                            </label>
+                            <input type="number" class="form-input" name="class10Placement" min="0">
+                        </div>
+                    </div>
+
+                </div>
+
+                 Form Actions 
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Save and Continue</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.print()">Print Form</button>
+                    <a href="index.html" class="btn btn-secondary">Back to Home</a>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Department of School Education and Literacy, Ministry of Education, Government of India</p>
+            <p>Version 3.0 | Dated: 14.05.25</p>
+        </div>
+    </footer>
+
+    <script src="school-profile.js"></script>
+</body>
+</html>

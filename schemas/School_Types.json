@@ -1,0 +1,7 @@
+{
+	"collection": "School_Types",
+	"meta": { "icon": "school", "note": "Lookup: School types" },
+	"fields": [
+		{ "field": "name", "type": "string", "meta": { "required": true }, "schema": { "is_unique": true } }
+	]
+}

@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWD School Management Dashboard - Maharashtra</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: white;
+            border: 2px solid #1e3a8a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+
+        .kpi-card.critical {
+            border-color: #ef4444;
+            background: #fee2e2;
+        }
+
+        .kpi-card.warning {
+            border-color: #f59e0b;
+            background: #fef3c7;
+        }
+
+        .kpi-card.success {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b4a;
+            margin: 0.5rem 0;
+        }
+
+        .kpi-label {
+            font-size: 0.9rem;
+            color: #1e3a8a;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-change {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .kpi-change.positive {
+            color: #10b981;
+        }
+
+        .kpi-change.negative {
+            color: #ef4444;
+        }
+
+        .kpi-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .status-green {
+            background: #10b981;
+        }
+
+        .status-yellow {
+            background: #f59e0b;
+        }
+
+        .status-red {
+            background: #ef4444;
+        }
+
+        .chart-container {
+            background: white;
+            border: 2px solid #1e3a8a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ff6b4a;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+        }
+
+        .chart-wrapper.small {
+            height: 300px;
+        }
+
+        .two-column-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .stats-table th,
+        .stats-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .stats-table th {
+            background: #1e3a8a;
+            color: white;
+            font-weight: 600;
+        }
+
+        .stats-table tr:hover {
+            background: #fef6e4;
+        }
+
+        .filter-section {
+            background: white;
+            border: 2px solid #1e3a8a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #1e3a8a;
+            border-radius: 4px;
+            background: white;
+        }
+
+        .section-divider {
+            margin: 3rem 0 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-divider h2 {
+            background: #1e3a8a;
+            color: white;
+            padding: 1rem 2rem;
+            display: inline-block;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .compliance-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .compliance-badge.high {
+            background: #10b981;
+            color: white;
+        }
+
+        .compliance-badge.medium {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .compliance-badge.low {
+            background: #ef4444;
+            color: white;
+        }
+
+        @media print {
+            .nav-container,
+            .filter-section {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .two-column-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-container">
+        <div class="nav-header">
+            <h1>PWD School Management System</h1>
+            <p>Maharashtra - AEBAS Integrated Dashboard | Academic Year 2025-26</p>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="school-profile.html">School Profile</a>
+            <a href="facilities.html">Facilities</a>
+            <a href="staff.html">Staff</a>
+            <a href="students.html">Students</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <h2 style="color: #1e3a8a; margin-bottom: 1rem;">📊 Dashboard Filters</h2>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="filterDistrict">District</label>
+                    <select id="filterDistrict">
+                        <option value="all">All Districts</option>
+                        <option value="thane">Thane (26 schools)</option>
+                        <option value="nagpur">Nagpur (70 schools)</option>
+                        <option value="pune">Pune (85 schools)</option>
+                        <option value="mumbai">Mumbai (52 schools)</option>
+                        <option value="nashik">Nashik (45 schools)</option>
+                        <option value="aurangabad">Aurangabad (38 schools)</option>
+                        <option value="kolhapur">Kolhapur (42 schools)</option>
+                        <option value="nanded">Nanded (35 schools)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterDisabilityType">Disability Type</label>
+                    <select id="filterDisabilityType">
+                        <option value="all">All Disability Types</option>
+                        <option value="deaf">Deaf/Hearing Impaired</option>
+                        <option value="blind">Blind/Visually Impaired</option>
+                        <option value="orthopedic">Orthopedically Handicapped</option>
+                        <option value="mental">Mentally Impaired/Learning Disability</option>
+                        <option value="autism">Autism Spectrum</option>
+                        <option value="cerebral">Cerebral Palsy</option>
+                        <option value="multiple">Multiple Disabilities</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterSchoolType">School Category</label>
+                    <select id="filterSchoolType">
+                        <option value="all">All Categories</option>
+                        <option value="govt">Government</option>
+                        <option value="aided">Grant-In-Aid</option>
+                        <option value="private">Private</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterTimeRange">Time Period</label>
+                    <select id="filterTimeRange">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month" selected>This Month</option>
+                        <option value="quarter">This Quarter</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION I: SYSTEM INTEGRITY & COMPLIANCE -->
+        <div class="section-divider">
+            <h2>🔒 I. SYSTEM INTEGRITY & COMPLIANCE</h2>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">AEBAS Uptime</div>
+                <div class="kpi-value" id="kpiAebasUptime">99.94%</div>
+                <div class="kpi-change positive">Target: ≥99.9% | ✓ Compliant</div>
+            </div>
+
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">Real-time Sync Success</div>
+                <div class="kpi-value" id="kpiSyncSuccess">100%</div>
+                <div class="kpi-change positive">All 932 schools syncing | 0 failures</div>
+            </div>
+
+            <div class="kpi-card warning">
+                <span class="kpi-status status-yellow"></span>
+                <div class="kpi-label">RD Device Compliance</div>
+                <div class="kpi-value" id="kpiRdCompliance">98.2%</div>
+                <div class="kpi-change">17 devices need UIDAI re-certification</div>
+            </div>
+
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">RTE 12(1)(c) Compliance</div>
+                <div class="kpi-value" id="kpiRteCompliance">94.8%</div>
+                <div class="kpi-change positive">↑ 2.3% from last quarter</div>
+            </div>
+
+            <div class="kpi-card critical">
+                <span class="kpi-status status-red"></span>
+                <div class="kpi-label">System Downtime (24h)</div>
+                <div class="kpi-value" id="kpiDowntime">0.8h</div>
+                <div class="kpi-change negative">Penalty: ₹24,800 (49 sites affected)</div>
+            </div>
+
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">Data Audit Pass Rate</div>
+                <div class="kpi-value" id="kpiAuditPass">97.5%</div>
+                <div class="kpi-change positive">23 schools flagged for review</div>
+            </div>
+        </div>
+
+        <!-- SECTION II: HUMAN CAPITAL - STUDENTS & STAFF -->
+        <div class="section-divider">
+            <h2>👥 II. HUMAN CAPITAL: STUDENTS & STAFF</h2>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Total PWD Students</div>
+                <div class="kpi-value" id="kpiTotalStudents">45,475</div>
+                <div class="kpi-change positive">↑ +156 from last update | Across 928 schools</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-label">Total Staff</div>
+                <div class="kpi-value" id="kpiTotalTeachers">4,640</div>
+                <div class="kpi-change positive">↑ 2.3% growth | All personnel included</div>
+            </div>
+
+            <div class="kpi-card success">
+                <div class="kpi-label">Student-Staff Ratio</div>
+                <div class="kpi-value" id="kpiSTRatio">9.8:1</div>
+                <div class="kpi-change positive">↓ Improved ratio | Well within target range</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-label">Total Schools</div>
+                <div class="kpi-value" id="kpiTotalSchools">928</div>
+                <div class="kpi-change positive">4 schools offline | Maharashtra</div>
+            </div>
+        </div>
+
+        <!-- Biometric Attendance by Disability Type -->
+        <div class="chart-container">
+            <h3 class="chart-title">📱 Biometric-Verified Student Attendance by Disability Type <span class="compliance-badge high">90%+ Target</span></h3>
+            <div class="chart-wrapper">
+                <canvas id="attendanceByDisabilityChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Teacher & Staff Attendance -->
+        <div class="two-column-grid">
+            <div class="chart-container">
+                <h3 class="chart-title">👨‍🏫 Biometric Teacher Attendance & Punctuality <span class="compliance-badge high">95%+</span></h3>
+                <div class="chart-wrapper small">
+                    <canvas id="teacherAttendanceChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3 class="chart-title">📊 Student-Teacher Ratio by School Type</h3>
+                <div class="chart-wrapper small">
+                    <canvas id="strBySchoolTypeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION III: INFRASTRUCTURE & ACCESSIBILITY -->
+        <div class="section-divider">
+            <h2>🏢 III. INFRASTRUCTURE & ACCESSIBILITY</h2>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="kpi-card warning">
+                <span class="kpi-status status-yellow"></span>
+                <div class="kpi-label">PWD Infrastructure Compliance</div>
+                <div class="kpi-value" id="kpiPwdInfra">84.4%</div>
+                <div class="kpi-change">146 schools need upgrades | Target: 100%</div>
+            </div>
+
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">Assistive Tech Availability</div>
+                <div class="kpi-value" id="kpiAssistiveTech">89.2%</div>
+                <div class="kpi-change positive">289 of 324 CWSN students equipped</div>
+            </div>
+
+            <div class="kpi-card critical">
+                <span class="kpi-status status-red"></span>
+                <div class="kpi-label">Safety Audits Completed</div>
+                <div class="kpi-value" id="kpiSafetyAudits">84.4%</div>
+                <div class="kpi-change negative">145 schools pending | Target: 100%</div>
+            </div>
+
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">Ramps with Handrails</div>
+                <div class="kpi-value" id="kpiRamps">84.4%</div>
+                <div class="kpi-change positive">787 of 932 schools compliant</div>
+            </div>
+
+            <div class="kpi-card warning">
+                <span class="kpi-status status-yellow"></span>
+                <div class="kpi-label">CWSN-Friendly Toilets</div>
+                <div class="kpi-value" id="kpiCwsnToilets">71.1%</div>
+                <div class="kpi-change">663 schools | 269 need upgrades</div>
+            </div>
+
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">ICT Labs with Assistive Tech</div>
+                <div class="kpi-value" id="kpiIctAssistive">80.0%</div>
+                <div class="kpi-change positive">Teachers trained: 71.0%</div>
+            </div>
+        </div>
+
+        <!-- PWD Infrastructure Compliance Score -->
+        <div class="chart-container">
+            <h3 class="chart-title">♿ PWD-Specific Infrastructure Compliance Details</h3>
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>Facility Type</th>
+                        <th>Schools with Facility</th>
+                        <th>Total Schools</th>
+                        <th>Compliance %</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ramps with Handrails</td>
+                        <td>787</td>
+                        <td>932</td>
+                        <td>84.4%</td>
+                        <td><span class="compliance-badge medium">NEEDS IMPROVEMENT</span></td>
+                    </tr>
+                    <tr>
+                        <td>CWSN-Friendly Toilets</td>
+                        <td>663</td>
+                        <td>932</td>
+                        <td>71.1%</td>
+                        <td><span class="compliance-badge medium">NEEDS IMPROVEMENT</span></td>
+                    </tr>
+                    <tr>
+                        <td>Braille Signage (Blind Schools)</td>
+                        <td>142</td>
+                        <td>156</td>
+                        <td>91.0%</td>
+                        <td><span class="compliance-badge high">GOOD</span></td>
+                    </tr>
+                    <tr>
+                        <td>Hearing Loop Systems (Deaf Schools)</td>
+                        <td>185</td>
+                        <td>245</td>
+                        <td>75.5%</td>
+                        <td><span class="compliance-badge medium">NEEDS IMPROVEMENT</span></td>
+                    </tr>
+                    <tr>
+                        <td>Visual Alert Systems (Deaf Schools)</td>
+                        <td>198</td>
+                        <td>245</td>
+                        <td>80.8%</td>
+                        <td><span class="compliance-badge medium">NEEDS IMPROVEMENT</span></td>
+                    </tr>
+                    <tr>
+                        <td>Wide Doorways & Corridors (Ortho Schools)</td>
+                        <td>412</td>
+                        <td>485</td>
+                        <td>84.9%</td>
+                        <td><span class="compliance-badge medium">NEEDS IMPROVEMENT</span></td>
+                    </tr>
+                    <tr>
+                        <td>Special Educators/Resource Rooms</td>
+                        <td>373</td>
+                        <td>932</td>
+                        <td>40.0%</td>
+                        <td><span class="compliance-badge low">CRITICAL</span></td>
+                    </tr>
+                    <tr>
+                        <td>Assistive Devices (Provided to CWSN)</td>
+                        <td>289</td>
+                        <td>324</td>
+                        <td>89.2%</td>
+                        <td><span class="compliance-badge high">GOOD</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SECTION IV: ACADEMIC & VOCATIONAL OUTCOMES -->
+        <div class="section-divider">
+            <h2>🎓 IV. ACADEMIC & VOCATIONAL OUTCOMES</h2>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">Learning Outcome Attainment</div>
+                <div class="kpi-value" id="kpiLearningOutcome">88.5%</div>
+                <div class="kpi-change positive">CWSN students meeting grade-level competencies</div>
+            </div>
+
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">Overall Pass Rate</div>
+                <div class="kpi-value" id="kpiPassRate">88.5%</div>
+                <div class="kpi-change positive">↑ 3.2% from last year</div>
+            </div>
+
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">Vocational Certification Rate</div>
+                <div class="kpi-value" id="kpiVocCert">95.2%</div>
+                <div class="kpi-change positive">812 of 853 students certified</div>
+            </div>
+
+            <div class="kpi-card warning">
+                <span class="kpi-status status-yellow"></span>
+                <div class="kpi-label">Vocational Placement Rate</div>
+                <div class="kpi-value" id="kpiVocPlacement">66.4%</div>
+                <div class="kpi-change">Employed (35.1%) | Self-Employed (12.1%) | Apprentice (19.2%)</div>
+            </div>
+
+            <div class="kpi-card warning">
+                <span class="kpi-status status-yellow"></span>
+                <div class="kpi-label">Overall Dropout Rate</div>
+                <div class="kpi-value" id="kpiDropout">4.2%</div>
+                <div class="kpi-change">CWSN students | Target: <3%</div>
+            </div>
+
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">Retention Rate</div>
+                <div class="kpi-value" id="kpiRetention">95.8%</div>
+                <div class="kpi-change positive">↑ 1.8% from last year</div>
+            </div>
+        </div>
+
+        <!-- Learning Outcomes by Disability & Grade -->
+        <div class="two-column-grid">
+            <div class="chart-container">
+                <h3 class="chart-title">📚 Learning Outcome Attainment by Disability Type</h3>
+                <div class="chart-wrapper small">
+                    <canvas id="learningOutcomeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3 class="chart-title">🎯 Pass Rates by Grade Level</h3>
+                <div class="chart-wrapper small">
+                    <canvas id="passRateByGradeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vocational Education Outcomes -->
+        <div class="chart-container">
+            <h3 class="chart-title">💼 Vocational Education: Placement & Employment Outcomes</h3>
+            <div class="chart-wrapper">
+                <canvas id="vocationalOutcomesChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Dropout Analysis -->
+        <div class="two-column-grid">
+            <div class="chart-container">
+                <h3 class="chart-title">📉 Dropout Rate by Disability Type & Gender</h3>
+                <div class="chart-wrapper small">
+                    <canvas id="dropoutAnalysisChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3 class="chart-title">🔍 Dropout Reasons (Top 5)</h3>
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>Reason</th>
+                            <th>Count</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Economic Reasons</td>
+                            <td>220</td>
+                            <td>42.0%</td>
+                        </tr>
+                        <tr>
+                            <td>Migration/Family Relocation</td>
+                            <td>94</td>
+                            <td>18.0%</td>
+                        </tr>
+                        <tr>
+                            <td>Lack of Accessible Infrastructure</td>
+                            <td>78</td>
+                            <td>15.0%</td>
+                        </tr>
+                        <tr>
+                            <td>Health Complications</td>
+                            <td>63</td>
+                            <td>12.0%</td>
+                        </tr>
+                        <tr>
+                            <td>Inadequate Support Services</td>
+                            <td>42</td>
+                            <td>8.0%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SECTION V: GOVERNANCE & EFFICIENCY -->
+        <div class="section-divider">
+            <h2>⚙️ V. GOVERNANCE & EFFICIENCY</h2>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">Grant Utilization Efficiency</div>
+                <div class="kpi-value" id="kpiGrantUtil">94.6%</div>
+                <div class="kpi-change positive">₹19,05,700 of ₹20,15,000 utilized</div>
+            </div>
+
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">Attendance-Linked Fund Disbursement</div>
+                <div class="kpi-value" id="kpiAttendanceFund">98.8%</div>
+                <div class="kpi-change positive">Biometric-verified | 100% accuracy</div>
+            </div>
+
+            <div class="kpi-card warning">
+                <span class="kpi-status status-yellow"></span>
+                <div class="kpi-label">Field Engineer Response Time</div>
+                <div class="kpi-value" id="kpiFEResponse">4.2h</div>
+                <div class="kpi-change">Average resolution time | Target: <4h</div>
+            </div>
+
+            <div class="kpi-card critical">
+                <span class="kpi-status status-red"></span>
+                <div class="kpi-label">High-Coverage Districts (>50 schools/FE)</div>
+                <div class="kpi-value" id="kpiHighCoverage">3</div>
+                <div class="kpi-change negative">Nagpur (70), Thane (58), Pune (62) - Need manpower</div>
+            </div>
+
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">Biometric-to-Payroll Integration</div>
+                <div class="kpi-value" id="kpiPayrollIntegration">100%</div>
+                <div class="kpi-change positive">All salaries processed via AEBAS data</div>
+            </div>
+
+            <div class="kpi-card success">
+                <span class="kpi-status status-green"></span>
+                <div class="kpi-label">SMC Meeting Compliance</div>
+                <div class="kpi-value" id="kpiSmcMeetings">100%</div>
+                <div class="kpi-change positive">Average 6.2 meetings/year per school</div>
+            </div>
+        </div>
+
+        <!-- Field Engineer Coverage & Performance -->
+        <div class="chart-container">
+            <h3 class="chart-title">👷 Field Engineer Coverage & Responsiveness by District</h3>
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>District</th>
+                        <th>Schools</th>
+                        <th>Field Engineers</th>
+                        <th>Schools/FE Ratio</th>
+                        <th>Avg Response Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nagpur</td>
+                        <td>70</td>
+                        <td>1</td>
+                        <td>70:1</td>
+                        <td>6.5h</td>
+                        <td><span class="compliance-badge low">CRITICAL</span></td>
+                    </tr>
+                    <tr>
+                        <td>Pune</td>
+                        <td>85</td>
+                        <td>2</td>
+                        <td>42.5:1</td>
+                        <td>4.8h</td>
+                        <td><span class="compliance-badge medium">NEEDS ATTENTION</span></td>
+                    </tr>
+                    <tr>
+                        <td>Thane</td>
+                        <td>26</td>
+                        <td>1</td>
+                        <td>26:1</td>
+                        <td>3.2h</td>
+                        <td><span class="compliance-badge high">GOOD</span></td>
+                    </tr>
+                    <tr>
+                        <td>Mumbai</td>
+                        <td>52</td>
+                        <td>2</td>
+                        <td>26:1</td>
+                        <td>2.8h</td>
+                        <td><span class="compliance-badge high">EXCELLENT</span></td>
+                    </tr>
+                    <tr>
+                        <td>Nashik</td>
+                        <td>45</td>
+                        <td>2</td>
+                        <td>22.5:1</td>
+                        <td>3.5h</td>
+                        <td><span class="compliance-badge high">GOOD</span></td>
+                    </tr>
+                    <tr>
+                        <td>Aurangabad</td>
+                        <td>38</td>
+                        <td>1</td>
+                        <td>38:1</td>
+                        <td>4.2h</td>
+                        <td><span class="compliance-badge medium">NEEDS ATTENTION</span></td>
+                    </tr>
+                    <tr>
+                        <td>Raigad</td>
+                        <td>3</td>
+                        <td>1</td>
+                        <td>3:1</td>
+                        <td>1.5h</td>
+                        <td><span class="compliance-badge high">OVER-RESOURCED</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Grant Utilization Breakdown -->
+        <div class="two-column-grid">
+            <div class="chart-container">
+                <h3 class="chart-title">💰 Grant Utilization by Category</h3>
+                <div class="chart-wrapper small">
+                    <canvas id="grantUtilizationChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3 class="chart-title">📈 Monthly AEBAS System Performance</h3>
+                <div class="chart-wrapper small">
+                    <canvas id="aebasPerformanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION VI: ENROLLMENT & DEMOGRAPHICS -->
+        <div class="section-divider">
+            <h2>📊 VI. ENROLLMENT & DEMOGRAPHICS</h2>
+        </div>
+
+        <!-- Student Enrollment by Disability Type -->
+        <div class="chart-container">
+            <h3 class="chart-title">👨‍👩‍👧‍👦 Student Enrollment by Disability Type & Gender</h3>
+            <div class="chart-wrapper">
+                <canvas id="enrollmentByDisabilityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="two-column-grid">
+            <div class="chart-container">
+                <h3 class="chart-title">🎂 Age Distribution of PWD Students</h3>
+                <div class="chart-wrapper small">
+                    <canvas id="ageDistributionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3 class="chart-title">🏘️ Social Category Distribution</h3>
+                <div class="chart-wrapper small">
+                    <canvas id="socialCategoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- CWSN Detailed Statistics -->
+        <div class="chart-container">
+            <h3 class="chart-title">🧩 CWSN (Children with Special Needs) - Detailed Statistics</h3>
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>Disability Type</th>
+                        <th>Boys</th>
+                        <th>Girls</th>
+                        <th>Total</th>
+                        <th>% of Total</th>
+                        <th>With Assistive Devices</th>
+                        <th>Attendance Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Locomotor Disability</td>
+                        <td>42</td>
+                        <td>36</td>
+                        <td>78</td>
+                        <td>24.1%</td>
+                        <td>32 (41.0%)</td>
+                        <td>85.2%</td>
+                    </tr>
+                    <tr>
+                        <td>Learning Disability</td>
+                        <td>38</td>
+                        <td>27</td>
+                        <td>65</td>
+                        <td>20.1%</td>
+                        <td>58 (89.2%)</td>
+                        <td>82.5%</td>
+                    </tr>
+                    <tr>
+                        <td>Hearing Impairment</td>
+                        <td>28</td>
+                        <td>24</td>
+                        <td>52</td>
+                        <td>16.0%</td>
+                        <td>48 (92.3%)</td>
+                        <td>88.1%</td>
+                    </tr>
+                    <tr>
+                        <td>Visual Impairment</td>
+                        <td>24</td>
+                        <td>21</td>
+                        <td>45</td>
+                        <td>13.9%</td>
+                        <td>45 (100%)</td>
+                        <td>90.5%</td>
+                    </tr>
+                    <tr>
+                        <td>Autism Spectrum</td>
+                        <td>22</td>
+                        <td>10</td>
+                        <td>32</td>
+                        <td>9.9%</td>
+                        <td>28 (87.5%)</td>
+                        <td>76.8%</td>
+                    </tr>
+                    <tr>
+                        <td>Cerebral Palsy</td>
+                        <td>15</td>
+                        <td>13</td>
+                        <td>28</td>
+                        <td>8.6%</td>
+                        <td>24 (85.7%)</td>
+                        <td>79.2%</td>
+                    </tr>
+                    <tr>
+                        <td>Speech Impairment</td>
+                        <td>14</td>
+                        <td>10</td>
+                        <td>24</td>
+                        <td>7.4%</td>
+                        <td>21 (87.5%)</td>
+                        <td>87.3%</td>
+                    </tr>
+                    <tr style="font-weight: bold; background: #e5e7eb;">
+                        <td>TOTAL</td>
+                        <td>183</td>
+                        <td>141</td>
+                        <td>324</td>
+                        <td>100%</td>
+                        <td>289 (89.2%)</td>
+                        <td>82.3%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SECTION VII: WELFARE & SUPPORT PROGRAMS -->
+        <div class="section-divider">
+            <h2>🤝 VII. WELFARE & SUPPORT PROGRAMS</h2>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="kpi-card success">
+                <div class="kpi-label">Mid-Day Meal Coverage</div>
+                <div class="kpi-value" id="kpiMdm">100%</div>
+                <div class="kpi-change positive">8,488 students | 198 days/year</div>
+            </div>
+
+            <div class="kpi-card success">
+                <div class="kpi-label">Free Textbooks Distribution</div>
+                <div class="kpi-value" id="kpiTextbooks">100%</div>
+                <div class="kpi-change positive">12,458 students | Timely in 93.3% schools</div>
+            </div>
+
+            <div class="kpi-card warning">
+                <div class="kpi-label">Scholarship Disbursement</div>
+                <div class="kpi-value" id="kpiScholarship">₹45.7L</div>
+                <div class="kpi-change">3,229 students benefited | SC/ST/Minority/Merit</div>
+            </div>
+
+            <div class="kpi-card success">
+                <div class="kpi-label">Transportation Support</div>
+                <div class="kpi-value" id="kpiTransport">16.9%</div>
+                <div class="kpi-change positive">2,101 students | Free transport/bicycles</div>
+            </div>
+
+            <div class="kpi-card success">
+                <div class="kpi-label">Hostel Occupancy</div>
+                <div class="kpi-value" id="kpiHostel">96.5%</div>
+                <div class="kpi-change positive">468 of 485 beds occupied | 8 hostels</div>
+            </div>
+
+            <div class="kpi-card warning">
+                <div class="kpi-label">Counseling Services Reach</div>
+                <div class="kpi-value" id="kpiCounseling">19.7%</div>
+                <div class="kpi-change">2,456 students counseled | 18 schools have counselors</div>
+            </div>
+        </div>
+
+        <!-- SECTION VIII: MONTHLY TRENDS -->
+        <div class="section-divider">
+            <h2>📅 VIII. MONTHLY TRENDS & ANALYTICS</h2>
+        </div>
+
+        <!-- Attendance Trends -->
+        <div class="chart-container">
+            <h3 class="chart-title">📊 Monthly Attendance Trends (Students & Teachers)</h3>
+            <div class="chart-wrapper">
+                <canvas id="monthlyAttendanceTrendChart"></canvas>
+            </div>
+        </div>
+
+        <!-- System Performance Trends -->
+        <div class="two-column-grid">
+            <div class="chart-container">
+                <h3 class="chart-title">🔧 AEBAS Uptime & Incident Tracking</h3>
+                <div class="chart-wrapper small">
+                    <canvas id="aebasUptimeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3 class="chart-title">💳 Attendance-to-Payroll Processing Time</h3>
+                <div class="chart-wrapper small">
+                    <canvas id="payrollProcessingChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Print Button -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <button onclick="window.print()" class="btn btn-primary" style="padding: 1.25rem 3rem; font-size: 1.1rem; border-radius: 8px;">
+                🖨️ Print Dashboard Report
+            </button>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="chart-container" style="background: #f3f4f6; border: none; text-align: center; padding: 2rem;">
+            <p style="color: #6b7280; margin: 0.5rem 0;">
+                <strong>PWD School Management System - Maharashtra</strong>
+            </p>
+            <p style="color: #6b7280; margin: 0.5rem 0;">
+                Integrated with Aadhaar Enabled Biometric Attendance System (AEBAS)
+            </p>
+            <p style="color: #6b7280; margin: 0.5rem 0;">
+                Total Schools: 932 | Total Students: 12,458 | Total Teachers: 542
+            </p>
+            <p style="color: #9ca3af; font-size: 0.85rem; margin-top: 1rem;">
+                Last Updated: <span id="lastUpdated">--</span> | Auto-refresh: Every 5 minutes
+            </p>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+    <script>
+        // Update last updated timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            document.getElementById('lastUpdated').textContent = now.toLocaleString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+        }
+        updateTimestamp();
+        setInterval(updateTimestamp, 1000);
+    </script>
+</body>
+</html>
+

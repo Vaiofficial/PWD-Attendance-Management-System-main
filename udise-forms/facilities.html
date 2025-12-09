@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 2: School Facilities - UDISE+</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>UDISE+</h1>
+                    <p>School Facilities & Infrastructure</p>
+                </div>
+                <div class="header-info">
+                    <p>Academic Year 2025-26</p>
+                    <p>Section 2: Facilities</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Section 2: School Facilities and Infrastructure</h2>
+                <p>Provide complete details about school buildings, classrooms, and facilities</p>
+            </div>
+
+            <form id="facilitiesForm">
+                
+                 Section 2A: Building and Infrastructure 
+                <div class="form-section">
+                    <h3 class="section-title">Section 2A: Building and Infrastructure</h3>
+
+                     2.1 School Building Status 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.1 School Building Status <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="buildingOwned" name="buildingStatus" value="1" required>
+                                <label for="buildingOwned">1 - School building owned</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="buildingRented" name="buildingStatus" value="2" required>
+                                <label for="buildingRented">2 - Rented building</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="buildingRentFree" name="buildingStatus" value="3" required>
+                                <label for="buildingRentFree">3 - Rent free building</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="buildingNo" name="buildingStatus" value="4" required>
+                                <label for="buildingNo">4 - No building</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.2 Building Condition 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.2 Condition of School Building <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="conditionGood" name="buildingCondition" value="1" required>
+                                <label for="conditionGood">1 - Good condition</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="conditionMinor" name="buildingCondition" value="2" required>
+                                <label for="conditionMinor">2 - Requires minor repair</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="conditionMajor" name="buildingCondition" value="3" required>
+                                <label for="conditionMajor">3 - Requires major repair</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.3 Boundary Wall 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.3 Boundary Wall <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="wallPucca" name="boundaryWall" value="1" required>
+                                <label for="wallPucca">1 - Pucca</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="wallPartial" name="boundaryWall" value="2" required>
+                                <label for="wallPartial">2 - Partial</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="wallNo" name="boundaryWall" value="3" required>
+                                <label for="wallNo">3 - No boundary wall</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.4 Total Number of Classrooms 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.4 Total Number of Classrooms (Excluding additional rooms) <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="totalClassrooms" min="0" required>
+                        <p class="form-help">Count only rooms used for regular classroom instruction</p>
+                    </div>
+
+                     2.5 Classrooms in Good Condition 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.5 Number of Classrooms in Good Condition <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="classroomsGood" min="0" required>
+                    </div>
+
+                     2.6 Classrooms Requiring Minor Repair 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.6 Number of Classrooms Requiring Minor Repair <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="classroomsMinorRepair" min="0" required>
+                    </div>
+
+                     2.7 Classrooms Requiring Major Repair 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.7 Number of Classrooms Requiring Major Repair <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="classroomsMajorRepair" min="0" required>
+                    </div>
+
+                     2.8 Additional Rooms 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">2.8 Additional Rooms Available</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Head Master/Principal Room <span class="required">*</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="hmRoomYes" name="hmRoom" value="1" required>
+                                    <label for="hmRoomYes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="hmRoomNo" name="hmRoom" value="2" required>
+                                    <label for="hmRoomNo">No</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Office/Store Room <span class="required">*</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="officeRoomYes" name="officeRoom" value="1" required>
+                                    <label for="officeRoomYes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="officeRoomNo" name="officeRoom" value="2" required>
+                                    <label for="officeRoomNo">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Craft/Art/Work Experience Room <span class="required">*</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="craftRoomYes" name="craftRoom" value="1" required>
+                                    <label for="craftRoomYes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="craftRoomNo" name="craftRoom" value="2" required>
+                                    <label for="craftRoomNo">No</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) Staff Room <span class="required">*</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="staffRoomYes" name="staffRoom" value="1" required>
+                                    <label for="staffRoomYes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="staffRoomNo" name="staffRoom" value="2" required>
+                                    <label for="staffRoomNo">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (e) Sick Room/Medical Room <span class="required">*</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="medicalRoomYes" name="medicalRoom" value="1" required>
+                                    <label for="medicalRoomYes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="medicalRoomNo" name="medicalRoom" value="2" required>
+                                    <label for="medicalRoomNo">No</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (f) Integrated Science Laboratory <span class="required">*</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="scienceLabYes" name="scienceLab" value="1" required>
+                                    <label for="scienceLabYes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="scienceLabNo" name="scienceLab" value="2" required>
+                                    <label for="scienceLabNo">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (g) Library <span class="required">*</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="libraryYes" name="library" value="1" required>
+                                    <label for="libraryYes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="libraryNo" name="library" value="2" required>
+                                    <label for="libraryNo">No</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (h) Computer Lab <span class="required">*</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="computerLabYes" name="computerLab" value="1" required>
+                                    <label for="computerLabYes">Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="computerLabNo" name="computerLab" value="2" required>
+                                    <label for="computerLabNo">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.9 Separate Room for Girls 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.9 Separate Room for Girls <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="girlsRoomYes" name="girlsRoom" value="1" required>
+                                <label for="girlsRoomYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="girlsRoomNo" name="girlsRoom" value="2" required>
+                                <label for="girlsRoomNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                 Section 2B: Drinking Water and Sanitation 
+                <div class="form-section">
+                    <h3 class="section-title">Section 2B: Drinking Water and Sanitation Facilities</h3>
+
+                     2.10 Drinking Water Availability 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.10 Drinking Water Availability <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="waterYes" name="drinkingWater" value="1" required>
+                                <label for="waterYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="waterNo" name="drinkingWater" value="2" required>
+                                <label for="waterNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.11 Drinking Water Source 
+                    <div class="form-group" id="waterSourceGroup">
+                        <label class="form-label">
+                            2.11 Source of Drinking Water <span class="required">*</span>
+                        </label>
+                        <select class="form-select" name="waterSource">
+                            <option value="">Select Source</option>
+                            <option value="1">1 - Tap water</option>
+                            <option value="2">2 - Hand pump/Bore well/Tube well</option>
+                            <option value="3">3 - Well (Covered/Uncovered)</option>
+                            <option value="4">4 - Packaged/Bottled water</option>
+                            <option value="5">5 - Others</option>
+                        </select>
+                    </div>
+
+                     2.12 Water Purifier 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.12 Water Purifier/RO Available? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="purifierYes" name="waterPurifier" value="1" required>
+                                <label for="purifierYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="purifierNo" name="waterPurifier" value="2" required>
+                                <label for="purifierNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.13 Functional Toilet 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.13 Functional Toilet Available? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="toiletYes" name="functionalToilet" value="1" required>
+                                <label for="toiletYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="toiletNo" name="functionalToilet" value="2" required>
+                                <label for="toiletNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.14 Toilet Details 
+                    <div id="toiletDetails">
+                        <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">2.14 Toilet Details</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    (a) Number of Boys Toilets <span class="required">*</span>
+                                </label>
+                                <input type="number" class="form-input" name="boysToilets" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    (b) Number of Girls Toilets <span class="required">*</span>
+                                </label>
+                                <input type="number" class="form-input" name="girlsToilets" min="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Number of CWSN Toilets <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="cwsnToilets" min="0">
+                            <p class="form-help">CWSN - Children With Special Needs</p>
+                        </div>
+                    </div>
+
+                     2.15 Functional Urinals 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.15 Functional Urinals Available? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="urinalsYes" name="functionalUrinals" value="1" required>
+                                <label for="urinalsYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="urinalsNo" name="functionalUrinals" value="2" required>
+                                <label for="urinalsNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.16 Handwash Facility 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.16 Handwash Facility Available Near Toilet/Urinal? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="handwashYes" name="handwash" value="1" required>
+                                <label for="handwashYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="handwashNo" name="handwash" value="2" required>
+                                <label for="handwashNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.17 Incinerator 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.17 Incinerator for Girls Sanitary Pad Disposal? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="incineratorYes" name="incinerator" value="1" required>
+                                <label for="incineratorYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="incineratorNo" name="incinerator" value="2" required>
+                                <label for="incineratorNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                 Section 2C: Electricity and Digital Infrastructure 
+                <div class="form-section">
+                    <h3 class="section-title">Section 2C: Electricity and Digital Infrastructure</h3>
+
+                     2.18 Electricity Connection 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.18 Electricity Connection Available? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="electricityYes" name="electricity" value="1" required>
+                                <label for="electricityYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="electricityNo" name="electricity" value="2" required>
+                                <label for="electricityNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.19 Solar Panel 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.19 Solar Panel Available? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="solarYes" name="solarPanel" value="1" required>
+                                <label for="solarYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="solarNo" name="solarPanel" value="2" required>
+                                <label for="solarNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.20 Number of Computers 
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                2.20 (a) Total Number of Computers <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="totalComputers" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Functional Computers <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="functionalComputers" min="0" required>
+                        </div>
+                    </div>
+
+                     2.21 Internet Facility 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.21 Internet Facility Available? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="internetYes" name="internet" value="1" required>
+                                <label for="internetYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="internetNo" name="internet" value="2" required>
+                                <label for="internetNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.22 Internet Type 
+                    <div class="form-group" id="internetTypeGroup">
+                        <label class="form-label">
+                            2.22 Type of Internet Connectivity <span class="required">*</span>
+                        </label>
+                        <select class="form-select" name="internetType">
+                            <option value="">Select Type</option>
+                            <option value="1">1 - Broadband</option>
+                            <option value="2">2 - Leased Line</option>
+                            <option value="3">3 - DSL</option>
+                            <option value="4">4 - Dialup</option>
+                            <option value="5">5 - Mobile/Dongle</option>
+                            <option value="6">6 - Others</option>
+                        </select>
+                    </div>
+
+                     2.23 Digital Devices 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">2.23 Digital Devices Available</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Number of Tablets <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="tablets" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Number of Laptops <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="laptops" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Number of Printers <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="printers" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) Number of Scanners <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="scanners" min="0" required>
+                        </div>
+                    </div>
+
+                     2.24 Smart Classroom 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.24 Smart Classroom Available? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="smartClassYes" name="smartClassroom" value="1" required>
+                                <label for="smartClassYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="smartClassNo" name="smartClassroom" value="2" required>
+                                <label for="smartClassNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.25 Number of Smart Classrooms 
+                    <div class="form-group" id="smartClassCountGroup">
+                        <label class="form-label">
+                            2.25 Number of Smart Classrooms <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="smartClassroomCount" min="0">
+                    </div>
+
+                </div>
+
+                 Section 2D: Library and Sports 
+                <div class="form-section">
+                    <h3 class="section-title">Section 2D: Library and Sports Facilities</h3>
+
+                     2.26 Library Books 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">2.26 Library Books Available</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Number of Books in Library <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="libraryBooks" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Number of Titles <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="libraryTitles" min="0" required>
+                        </div>
+                    </div>
+
+                     2.27 Playground 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.27 Playground Available? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="playgroundYes" name="playground" value="1" required>
+                                <label for="playgroundYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="playgroundNo" name="playground" value="2" required>
+                                <label for="playgroundNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.28 Sports Equipment 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.28 Sports Equipment Available? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="sportsYes" name="sportsEquipment" value="1" required>
+                                <label for="sportsYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="sportsNo" name="sportsEquipment" value="2" required>
+                                <label for="sportsNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.29 Medical Checkup 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.29 Medical Checkup Conducted in Previous Academic Year? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="medicalYes" name="medicalCheckup" value="1" required>
+                                <label for="medicalYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="medicalNo" name="medicalCheckup" value="2" required>
+                                <label for="medicalNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.30 Kitchen Garden 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.30 Kitchen Garden Available? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="kitchenGardenYes" name="kitchenGarden" value="1" required>
+                                <label for="kitchenGardenYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="kitchenGardenNo" name="kitchenGarden" value="2" required>
+                                <label for="kitchenGardenNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                 Section 2E: Accessibility and Special Facilities 
+                <div class="form-section">
+                    <h3 class="section-title">Section 2E: Accessibility and Special Facilities for CWSN</h3>
+
+                     2.31 Ramps 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.31 Ramps Available for CWSN? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="rampsYes" name="ramps" value="1" required>
+                                <label for="rampsYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="rampsNo" name="ramps" value="2" required>
+                                <label for="rampsNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.32 Handrails 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.32 Handrails in Toilets and Corridors? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="handrailsYes" name="handrails" value="1" required>
+                                <label for="handrailsYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="handrailsNo" name="handrails" value="2" required>
+                                <label for="handrailsNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.33 Special Educator 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.33 Special Educator for CWSN Available? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="specialEducatorYes" name="specialEducator" value="1" required>
+                                <label for="specialEducatorYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="specialEducatorNo" name="specialEducator" value="2" required>
+                                <label for="specialEducatorNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.34 Braille Books 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.34 Braille Books Available? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="brailleYes" name="brailleBooks" value="1" required>
+                                <label for="brailleYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="brailleNo" name="brailleBooks" value="2" required>
+                                <label for="brailleNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                     2.35 Transport Facility 
+                    <div class="form-group">
+                        <label class="form-label">
+                            2.35 Transport Facility for Students? <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="transportYes" name="transport" value="1" required>
+                                <label for="transportYes">1 - Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="transportNo" name="transport" value="2" required>
+                                <label for="transportNo">2 - No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                 Form Actions 
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Save and Continue</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.print()">Print Form</button>
+                    <a href="index.html" class="btn btn-secondary">Back to Home</a>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Department of School Education and Literacy, Ministry of Education, Government of India</p>
+            <p>Version 3.0 | Dated: 14.05.25</p>
+        </div>
+    </footer>
+
+    <script src="facilities.js"></script>
+</body>
+</html>

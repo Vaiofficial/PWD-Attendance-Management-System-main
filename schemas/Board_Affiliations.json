@@ -1,0 +1,7 @@
+{
+	"collection": "Board_Affiliations",
+	"meta": { "icon": "book", "note": "Lookup: Board affiliations" },
+	"fields": [
+		{ "field": "name", "type": "string", "meta": { "required": true }, "schema": { "is_unique": true } }
+	]
+}

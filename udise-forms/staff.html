@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 3: Teachers and Staff - UDISE+</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>UDISE+</h1>
+                    <p>Teachers and Staff Details</p>
+                </div>
+                <div class="header-info">
+                    <p>Academic Year 2025-26</p>
+                    <p>Section 3: Staff Information</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Section 3: Teachers and Staff Details</h2>
+                <p>Provide complete information about teaching and non-teaching staff</p>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Note:</strong> All staff details should be updated as on the date of data capture. Individual teacher details are captured separately in the Teacher module.
+            </div>
+
+            <form id="staffForm">
+                
+                 Section 3A: Teaching Staff Summary 
+                <div class="form-section">
+                    <h3 class="section-title">Section 3A: Teaching Staff Summary</h3>
+
+                     3.1 Total Teaching Staff 
+                    <div class="form-group">
+                        <label class="form-label">
+                            3.1 Total Number of Teaching Staff (Including Head Teacher) <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="totalTeachers" min="0" required>
+                        <p class="form-help">This will be auto-calculated from individual teacher entries in production</p>
+                    </div>
+
+                     3.2 Teachers by Gender 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">3.2 Teaching Staff by Gender</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Male Teachers <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="maleTeachers" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Female Teachers <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="femaleTeachers" min="0" required>
+                        </div>
+                    </div>
+
+                     3.3 Teachers by Appointment Type 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">3.3 Teaching Staff by Appointment Type</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Sanctioned Posts <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="sanctionedPosts" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Teachers Against Sanctioned Posts <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="teachersAgainstSanctioned" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Contract Teachers <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="contractTeachers" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) Part-time Teachers <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="partTimeTeachers" min="0" required>
+                        </div>
+                    </div>
+
+                     3.4 Teachers by Qualification 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">3.4 Teaching Staff by Professional Qualification</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Teachers with B.Ed/B.El.Ed <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="teachersBEd" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Teachers with M.Ed <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="teachersMEd" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Teachers with Diploma/Certificate in Teacher Education <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="teachersDiploma" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) Teachers without Professional Qualification <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="teachersNoProfQual" min="0" required>
+                        </div>
+                    </div>
+
+                     3.5 Teachers by Academic Qualification 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">3.5 Teaching Staff by Academic Qualification</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Teachers with Post Graduate Degree <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="teachersPG" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Teachers with Graduate Degree <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="teachersGraduate" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Teachers with Higher Secondary <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="teachersHS" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) Teachers with Secondary <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="teachersSecondary" min="0" required>
+                        </div>
+                    </div>
+
+                     3.6 Teachers Trained in ICT 
+                    <div class="form-group">
+                        <label class="form-label">
+                            3.6 Number of Teachers Trained in Computer/ICT <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="teachersICTTrained" min="0" required>
+                    </div>
+
+                     3.7 Teachers Trained in Teaching CWSN 
+                    <div class="form-group">
+                        <label class="form-label">
+                            3.7 Number of Teachers Trained in Teaching Children with Special Needs (CWSN) <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="teachersCWSNTrained" min="0" required>
+                    </div>
+
+                </div>
+
+                 Section 3B: Non-Teaching Staff 
+                <div class="form-section">
+                    <h3 class="section-title">Section 3B: Non-Teaching Staff Details</h3>
+
+                     3.8 Total Non-Teaching Staff 
+                    <div class="form-group">
+                        <label class="form-label">
+                            3.8 Total Number of Non-Teaching Staff <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="totalNonTeaching" min="0" required>
+                    </div>
+
+                     3.9 Non-Teaching Staff by Category 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">3.9 Non-Teaching Staff by Category</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Peon <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="peon" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Watchman <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="watchman" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Librarian <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="librarian" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) Lab Assistant <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="labAssistant" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (e) Clerk/Office Staff <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="clerk" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (f) Others <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="otherNonTeaching" min="0" required>
+                        </div>
+                    </div>
+
+                     3.10 Non-Teaching Staff by Gender 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">3.10 Non-Teaching Staff by Gender</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Male Non-Teaching Staff <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="maleNonTeaching" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Female Non-Teaching Staff <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="femaleNonTeaching" min="0" required>
+                        </div>
+                    </div>
+
+                </div>
+
+                 Section 3C: Teacher Training and Development 
+                <div class="form-section">
+                    <h3 class="section-title">Section 3C: Teacher Training and Development</h3>
+
+                     3.11 In-Service Training 
+                    <div class="form-group">
+                        <label class="form-label">
+                            3.11 Number of Teachers who attended In-Service Training in Previous Academic Year <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="inServiceTraining" min="0" required>
+                    </div>
+
+                     3.12 Training Duration 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">3.12 Teachers by Training Duration (Previous Academic Year)</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Less than 5 days <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="trainingLess5Days" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) 5 to 10 days <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="training5to10Days" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) 11 to 20 days <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="training11to20Days" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) More than 20 days <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="trainingMore20Days" min="0" required>
+                        </div>
+                    </div>
+
+                     3.13 Training Areas 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">3.13 Number of Teachers Trained in Specific Areas (Previous Academic Year)</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Curriculum and Pedagogy <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="trainingCurriculum" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Subject Content <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="trainingSubject" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) ICT/Computer Training <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="trainingICT" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) Teaching Children with Special Needs <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="trainingCWSN" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (e) Guidance and Counseling <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="trainingCounseling" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (f) Assessment and Evaluation <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="trainingAssessment" min="0" required>
+                        </div>
+                    </div>
+
+                </div>
+
+                 Section 3D: Teacher Attendance and Vacancies 
+                <div class="form-section">
+                    <h3 class="section-title">Section 3D: Teacher Attendance and Vacancies</h3>
+
+                     3.14 Average Teacher Attendance 
+                    <div class="form-group">
+                        <label class="form-label">
+                            3.14 Average Teacher Attendance Rate (Previous Academic Year) <span class="required">*</span>
+                        </label>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="number" class="form-input" name="teacherAttendance" min="0" max="100" step="0.01" required>
+                                <p class="form-help">Enter percentage (0-100)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                     3.15 Vacant Teaching Positions 
+                    <div class="form-group">
+                        <label class="form-label">
+                            3.15 Number of Vacant Teaching Positions <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="vacantPositions" min="0" required>
+                    </div>
+
+                     3.16 Vacant Positions by Subject 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">3.16 Vacant Positions by Subject Area</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Mathematics <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="vacantMath" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Science <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="vacantScience" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) English <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="vacantEnglish" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) Social Science <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="vacantSocialScience" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (e) Language Teachers <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="vacantLanguage" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (f) Others <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="vacantOthers" min="0" required>
+                        </div>
+                    </div>
+
+                </div>
+
+                 Section 3E: Additional Staff Information 
+                <div class="form-section">
+                    <h3 class="section-title">Section 3E: Additional Staff Information</h3>
+
+                     3.17 Guest Teachers 
+                    <div class="form-group">
+                        <label class="form-label">
+                            3.17 Number of Guest Teachers/Visiting Faculty <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="guestTeachers" min="0" required>
+                    </div>
+
+                     3.18 Teachers from Other Schools 
+                    <div class="form-group">
+                        <label class="form-label">
+                            3.18 Number of Teachers Deputed from Other Schools <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="deputedTeachers" min="0" required>
+                    </div>
+
+                     3.19 Teachers on Long Leave 
+                    <div class="form-group">
+                        <label class="form-label">
+                            3.19 Number of Teachers on Long Leave (More than 30 days) <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="teachersOnLeave" min="0" required>
+                    </div>
+
+                     3.20 Student-Teacher Ratio 
+                    <div class="form-group">
+                        <label class="form-label">
+                            3.20 Student-Teacher Ratio (Auto-calculated)
+                        </label>
+                        <input type="text" class="form-input" name="studentTeacherRatio" readonly>
+                        <p class="form-help">This will be calculated based on total students and teachers</p>
+                    </div>
+
+                </div>
+
+                 Form Actions 
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Save and Continue</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.print()">Print Form</button>
+                    <a href="index.html" class="btn btn-secondary">Back to Home</a>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Department of School Education and Literacy, Ministry of Education, Government of India</p>
+            <p>Version 3.0 | Dated: 14.05.25</p>
+        </div>
+    </footer>
+
+    <script src="staff.js"></script>
+</body>
+</html>

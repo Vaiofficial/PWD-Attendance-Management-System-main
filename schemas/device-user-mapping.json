@@ -1,0 +1,266 @@
+{
+  "collection": "device_user_mapping",
+  "meta": {
+    "collection": "device_user_mapping",
+    "icon": "link",
+    "note": "Mapping between TimeWatch user IDs and Directus device user IDs",
+    "display_template": "{{timewatch_user_id}} -> {{device_userid}}",
+    "hidden": false,
+    "singleton": false,
+    "translations": [
+      {
+        "language": "en-US",
+        "translation": "Device User Mappings",
+        "singular": "Device User Mapping",
+        "plural": "Device User Mappings"
+      }
+    ],
+    "archive_field": "status",
+    "archive_app_filter": true,
+    "archive_value": "archived",
+    "unarchive_value": "active",
+    "sort_field": "created_at"
+  },
+  "schema": {
+    "timewatch_user_id": {
+      "field": "timewatch_user_id",
+      "type": "string",
+      "meta": {
+        "sort": 1,
+        "interface": "input",
+        "readonly": false,
+        "hidden": false,
+        "required": true,
+        "options": {
+          "iconLeft": "fingerprint"
+        },
+        "display": "raw",
+        "display_options": null,
+        "note": "User ID from TimeWatch device"
+      },
+      "schema": {
+        "is_nullable": false,
+        "is_unique": true,
+        "numeric_precision": null,
+        "numeric_scale": null
+      }
+    },
+    "device_userid": {
+      "field": "device_userid",
+      "type": "string",
+      "meta": {
+        "sort": 2,
+        "interface": "input",
+        "readonly": false,
+        "hidden": false,
+        "required": true,
+        "options": {
+          "iconLeft": "person"
+        },
+        "display": "raw",
+        "display_options": null,
+        "note": "Device user ID in Directus system"
+      },
+      "schema": {
+        "is_nullable": false,
+        "is_unique": true,
+        "numeric_precision": null,
+        "numeric_scale": null
+      }
+    },
+    "person_id": {
+      "field": "person_id",
+      "type": "integer",
+      "meta": {
+        "sort": 3,
+        "interface": "input",
+        "readonly": false,
+        "hidden": false,
+        "required": false,
+        "options": {
+          "iconLeft": "person"
+        },
+        "display": "raw",
+        "display_options": null,
+        "note": "Person ID (student or staff) in Directus"
+      },
+      "schema": {
+        "is_nullable": true,
+        "is_unique": false,
+        "numeric_precision": null,
+        "numeric_scale": null
+      }
+    },
+    "person_type": {
+      "field": "person_type",
+      "type": "string",
+      "meta": {
+        "sort": 4,
+        "interface": "select-dropdown",
+        "readonly": false,
+        "hidden": false,
+        "required": false,
+        "options": {
+          "choices": [
+            {
+              "text": "Student",
+              "value": "student"
+            },
+            {
+              "text": "Staff",
+              "value": "staff"
+            }
+          ],
+          "iconLeft": "group"
+        },
+        "display": "labels",
+        "display_options": {
+          "choices": [
+            {
+              "text": "Student",
+              "value": "student",
+              "foreground": "#FFFFFF",
+              "background": "#2196F3"
+            },
+            {
+              "text": "Staff",
+              "value": "staff",
+              "foreground": "#FFFFFF",
+              "background": "#FF9800"
+            }
+          ]
+        },
+        "note": "Type of person"
+      },
+      "schema": {
+        "is_nullable": true,
+        "is_unique": false,
+        "numeric_precision": null,
+        "numeric_scale": null
+      }
+    },
+    "school_id": {
+      "field": "school_id",
+      "type": "integer",
+      "meta": {
+        "sort": 5,
+        "interface": "select-dropdown",
+        "readonly": false,
+        "hidden": false,
+        "required": false,
+        "options": {
+          "choices": [],
+          "iconLeft": "school"
+        },
+        "display": "raw",
+        "display_options": null,
+        "note": "Associated school ID"
+      },
+      "schema": {
+        "is_nullable": true,
+        "is_unique": false,
+        "numeric_precision": null,
+        "numeric_scale": null
+      }
+    },
+    "device_id": {
+      "field": "device_id",
+      "type": "string",
+      "meta": {
+        "sort": 6,
+        "interface": "input",
+        "readonly": false,
+        "hidden": false,
+        "required": false,
+        "options": {
+          "iconLeft": "devices"
+        },
+        "display": "raw",
+        "display_options": null,
+        "note": "TimeWatch device ID"
+      },
+      "schema": {
+        "is_nullable": true,
+        "is_unique": false,
+        "numeric_precision": null,
+        "numeric_scale": null
+      }
+    },
+    "is_active": {
+      "field": "is_active",
+      "type": "boolean",
+      "meta": {
+        "sort": 7,
+        "interface": "boolean",
+        "readonly": false,
+        "hidden": false,
+        "required": true,
+        "options": {
+          "iconLeft": "check_circle"
+        },
+        "display": "boolean",
+        "display_options": {
+          "labelOn": "Active",
+          "labelOff": "Inactive"
+        },
+        "note": "Whether the mapping is active"
+      },
+      "schema": {
+        "is_nullable": false,
+        "is_unique": false,
+        "numeric_precision": null,
+        "numeric_scale": null
+      }
+    },
+    "created_at": {
+      "field": "created_at",
+      "type": "timestamp",
+      "meta": {
+        "sort": 8,
+        "interface": "datetime",
+        "readonly": true,
+        "hidden": false,
+        "required": false,
+        "options": {
+          "iconLeft": "schedule"
+        },
+        "display": "datetime",
+        "display_options": {
+          "relative": true
+        },
+        "note": "When the mapping was created"
+      },
+      "schema": {
+        "is_nullable": true,
+        "is_unique": false,
+        "numeric_precision": null,
+        "numeric_scale": null
+      }
+    },
+    "updated_at": {
+      "field": "updated_at",
+      "type": "timestamp",
+      "meta": {
+        "sort": 9,
+        "interface": "datetime",
+        "readonly": true,
+        "hidden": false,
+        "required": false,
+        "options": {
+          "iconLeft": "schedule"
+        },
+        "display": "datetime",
+        "display_options": {
+          "relative": true
+        },
+        "note": "When the mapping was last updated"
+      },
+      "schema": {
+        "is_nullable": true,
+        "is_unique": false,
+        "numeric_precision": null,
+        "numeric_scale": null
+      }
+    }
+  }
+}

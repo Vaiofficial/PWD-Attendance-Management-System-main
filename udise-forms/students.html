@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 4: Student Enrollment - UDISE+</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>UDISE+</h1>
+                    <p>Student Enrollment and Details</p>
+                </div>
+                <div class="header-info">
+                    <p>Academic Year 2025-26</p>
+                    <p>Section 4: Student Information</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Section 4: Student Enrollment and Details</h2>
+                <p>Provide complete information about student enrollment by class, gender, and category</p>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Note:</strong> All student enrollment data should be as on the date of data capture. Individual student details are captured separately in the Student module.
+            </div>
+
+            <form id="studentsForm">
+                
+                 Section 4A: Total Enrollment 
+                <div class="form-section">
+                    <h3 class="section-title">Section 4A: Total Student Enrollment</h3>
+
+                     4.1 Total Students 
+                    <div class="form-group">
+                        <label class="form-label">
+                            4.1 Total Number of Students Enrolled <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="totalStudents" min="0" required>
+                        <p class="form-help">This will be auto-calculated from class-wise enrollment in production</p>
+                    </div>
+
+                     4.2 Students by Gender 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">4.2 Students by Gender</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Boys <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="totalBoys" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Girls <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="totalGirls" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            (c) Transgender <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="totalTransgender" min="0" required>
+                    </div>
+
+                </div>
+
+                 Section 4B: Class-wise Enrollment 
+                <div class="form-section">
+                    <h3 class="section-title">Section 4B: Class-wise Student Enrollment</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--gray-600);">Enter enrollment for each class offered in your school</p>
+
+                     Pre-Primary Classes 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">Pre-Primary Classes</h4>
+                    
+                    <div class="enrollment-table">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>Boys</th>
+                                    <th>Girls</th>
+                                    <th>Transgender</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Balvatika-I / PP-I (Age 3+)</td>
+                                    <td><input type="number" class="table-input" name="pp1Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="pp1Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="pp1Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="pp1Total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td>Balvatika-II / PP-II (Age 4+)</td>
+                                    <td><input type="number" class="table-input" name="pp2Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="pp2Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="pp2Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="pp2Total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td>Balvatika-III / PP-III (Age 5+)</td>
+                                    <td><input type="number" class="table-input" name="pp3Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="pp3Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="pp3Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="pp3Total" readonly></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                     Primary Classes (1-5) 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">Primary Classes (1-5)</h4>
+                    
+                    <div class="enrollment-table">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>Boys</th>
+                                    <th>Girls</th>
+                                    <th>Transgender</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Class 1</td>
+                                    <td><input type="number" class="table-input" name="class1Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class1Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class1Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class1Total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td>Class 2</td>
+                                    <td><input type="number" class="table-input" name="class2Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class2Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class2Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class2Total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td>Class 3</td>
+                                    <td><input type="number" class="table-input" name="class3Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class3Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class3Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class3Total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td>Class 4</td>
+                                    <td><input type="number" class="table-input" name="class4Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class4Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class4Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class4Total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td>Class 5</td>
+                                    <td><input type="number" class="table-input" name="class5Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class5Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class5Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class5Total" readonly></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                     Upper Primary Classes (6-8) 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">Upper Primary Classes (6-8)</h4>
+                    
+                    <div class="enrollment-table">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>Boys</th>
+                                    <th>Girls</th>
+                                    <th>Transgender</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Class 6</td>
+                                    <td><input type="number" class="table-input" name="class6Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class6Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class6Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class6Total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td>Class 7</td>
+                                    <td><input type="number" class="table-input" name="class7Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class7Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class7Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class7Total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td>Class 8</td>
+                                    <td><input type="number" class="table-input" name="class8Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class8Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class8Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class8Total" readonly></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                     Secondary Classes (9-10) 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">Secondary Classes (9-10)</h4>
+                    
+                    <div class="enrollment-table">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>Boys</th>
+                                    <th>Girls</th>
+                                    <th>Transgender</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Class 9</td>
+                                    <td><input type="number" class="table-input" name="class9Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class9Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class9Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class9Total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td>Class 10</td>
+                                    <td><input type="number" class="table-input" name="class10Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class10Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class10Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class10Total" readonly></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                     Higher Secondary Classes (11-12) 
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">Higher Secondary Classes (11-12)</h4>
+                    
+                    <div class="enrollment-table">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>Boys</th>
+                                    <th>Girls</th>
+                                    <th>Transgender</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Class 11</td>
+                                    <td><input type="number" class="table-input" name="class11Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class11Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class11Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class11Total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td>Class 12</td>
+                                    <td><input type="number" class="table-input" name="class12Boys" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class12Girls" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class12Trans" min="0" value="0"></td>
+                                    <td><input type="number" class="table-input" name="class12Total" readonly></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                 Section 4C: Students by Social Category 
+                <div class="form-section">
+                    <h3 class="section-title">Section 4C: Students by Social Category</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                4.3 (a) Scheduled Caste (SC) Students <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="scStudents" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Scheduled Tribe (ST) Students <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="stStudents" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Other Backward Class (OBC) Students <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="obcStudents" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) General Category Students <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="generalStudents" min="0" required>
+                        </div>
+                    </div>
+
+                </div>
+
+                 Section 4D: Children with Special Needs (CWSN) 
+                <div class="form-section">
+                    <h3 class="section-title">Section 4D: Children with Special Needs (CWSN)</h3>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            4.4 Total Number of CWSN Students <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="totalCWSN" min="0" required>
+                    </div>
+
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">4.5 CWSN Students by Type of Disability</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Blindness <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="cwsnBlind" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Low Vision <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="cwsnLowVision" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Hearing Impairment <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="cwsnHearing" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) Speech Impairment <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="cwsnSpeech" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (e) Locomotor Disability <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="cwsnLocomotor" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (f) Intellectual Disability <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="cwsnIntellectual" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (g) Learning Disability <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="cwsnLearning" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (h) Autism Spectrum Disorder <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="cwsnAutism" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            (i) Multiple Disabilities <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="cwsnMultiple" min="0" required>
+                    </div>
+
+                </div>
+
+                 Section 4E: Student Attendance and Retention 
+                <div class="form-section">
+                    <h3 class="section-title">Section 4E: Student Attendance and Retention</h3>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            4.6 Average Student Attendance Rate (Previous Academic Year) <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="studentAttendance" min="0" max="100" step="0.01" required>
+                        <p class="form-help">Enter percentage (0-100)</p>
+                    </div>
+
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">4.7 Students who Left School (Previous Academic Year)</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Boys who left school <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="boysLeft" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Girls who left school <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="girlsLeft" min="0" required>
+                        </div>
+                    </div>
+
+                    <h4 style="margin: 2rem 0 1rem; color: var(--navy-dark);">4.8 Students who Passed (Previous Academic Year)</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (a) Class 5 Pass Percentage <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="class5PassPercent" min="0" max="100" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (b) Class 8 Pass Percentage <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="class8PassPercent" min="0" max="100" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                (c) Class 10 Pass Percentage <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="class10PassPercent" min="0" max="100" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                (d) Class 12 Pass Percentage <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-input" name="class12PassPercent" min="0" max="100" step="0.01" required>
+                        </div>
+                    </div>
+
+                </div>
+
+                 Section 4F: Additional Student Information 
+                <div class="form-section">
+                    <h3 class="section-title">Section 4F: Additional Student Information</h3>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            4.9 Number of Students Receiving Free Textbooks <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="freeTextbooks" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            4.10 Number of Students Receiving Scholarships <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="scholarships" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            4.11 Number of Students Availing Mid-Day Meal <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="midDayMeal" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            4.12 Number of Students from Economically Weaker Section (EWS) <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="ewsStudents" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            4.13 Number of Students from Disadvantaged Groups <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="disadvantagedStudents" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            4.14 Number of Out-of-School Children Mainstreamed <span class="required">*</span>
+                        </label>
+                        <input type="number" class="form-input" name="mainstreamed" min="0" required>
+                        <p class="form-help">Children brought back to formal schooling</p>
+                    </div>
+
+                </div>
+
+                 Form Actions 
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Save and Continue</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.print()">Print Form</button>
+                    <a href="index.html" class="btn btn-secondary">Back to Home</a>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Department of School Education and Literacy, Ministry of Education, Government of India</p>
+            <p>Version 3.0 | Dated: 14.05.25</p>
+        </div>
+    </footer>
+
+    <script src="students.js"></script>
+</body>
+</html>
